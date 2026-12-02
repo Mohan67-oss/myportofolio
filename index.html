@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mohan Kumar — aspiring software engineer, AI & Data Science student, and developer." />
+  <title>Mohan Kumar | Aspiring Software Engineer</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --surface: #101827;
+      --surface-2: #151f31;
+      --text: #eef3ff;
+      --muted: #9aa8bf;
+      --accent: #69e0c0;
+      --accent-2: #82aaff;
+      --line: rgba(255,255,255,.10);
+      --shadow: 0 22px 70px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(105,224,192,.13), transparent 27rem),
+        radial-gradient(circle at 5% 35%, rgba(130,170,255,.11), transparent 30rem),
+        var(--bg);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(8,13,24,.82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 25px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-btn { display: none; background: none; color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; }
+    .hero { min-height: 680px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 55px; padding: 90px 0 80px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: var(--accent); }
+    h1 { font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1.02; letter-spacing: -.065em; margin: 22px 0; }
+    h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 620px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 12px; font-weight: 700; border: 1px solid var(--line); transition: .2s ease; }
+    .btn.primary { color: #061510; background: var(--accent); border-color: var(--accent); }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(105,224,192,.13); }
+    .hero-card { background: linear-gradient(145deg, rgba(21,31,49,.95), rgba(13,22,37,.88)); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .hero-card::after { content: "</>"; position: absolute; right: 18px; top: 0; color: rgba(105,224,192,.09); font-size: 7rem; font-weight: 900; letter-spacing: -.1em; }
+    .avatar { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #07131b; font-size: 1.8rem; font-weight: 900; margin-bottom: 25px; }
+    .hero-card h2 { margin: 0 0 5px; font-size: 1.4rem; }
+    .hero-card .muted { color: var(--muted); margin: 0; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+    .fact { padding: 14px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); }
+    .fact strong { display: block; font-size: 1.2rem; color: var(--accent); }
+    .fact small { color: var(--muted); }
+    section { padding: 75px 0; }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.05em; margin: 8px 0; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel, .project, .skill-card, .contact-card { background: rgba(16,24,39,.82); border: 1px solid var(--line); border-radius: 20px; padding: 25px; }
+    .panel p { color: var(--muted); margin-bottom: 0; }
+    .highlight { color: var(--accent); font-weight: 700; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .skill-card { min-height: 135px; transition: .2s ease; }
+    .skill-card:hover, .project:hover { transform: translateY(-4px); border-color: rgba(105,224,192,.45); }
+    .skill-icon { font-size: 1.6rem; margin-bottom: 12px; }
+    .skill-card h3 { margin: 0 0 5px; font-size: 1.02rem; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .project { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; transition: .2s ease; }
+    .project h3 { margin: 0 0 8px; font-size: 1.3rem; }
+    .project p { color: var(--muted); margin: 0; max-width: 720px; }
+    .project-tag { color: var(--accent); border: 1px solid rgba(105,224,192,.35); padding: 7px 11px; border-radius: 999px; font-size: .78rem; white-space: nowrap; }
+    .education { display: flex; gap: 18px; align-items: flex-start; }
+    .education-mark { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 14px; display: grid; place-items: center; background: rgba(105,224,192,.12); color: var(--accent); font-size: 1.3rem; }
+    .education h3 { margin: 0 0 4px; }
+    .education p { margin: 0; color: var(--muted); }
+    .contact-card { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .contact-card p { color: var(--muted); margin: 5px 0 0; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .9rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 70px; gap: 35px; }
+      .hero-card { max-width: 520px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 30px, 1100px); }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 18px 22px; background: #0b1220; border-bottom: 1px solid var(--line); flex-direction: column; gap: 14px; }
+      .nav-links.open { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .project, .contact-card { grid-template-columns: 1fr; display: flex; align-items: flex-start; flex-direction: column; }
+      section { padding: 55px 0; }
+      .quick-facts { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">MK<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Aspiring Software Engineer</div>
+        <h1>Hi, I'm<br /><span>Mohan Kumar.</span></h1>
+        <p>I'm an AI & Data Science student who enjoys building practical solutions, exploring emerging technologies, and turning ideas into useful software.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work ↗</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar">MK</div>
+        <h2>Mohan Kumar</h2>
+        <p class="muted">AI & Data Science · 3rd Semester</p>
+        <div class="quick-facts">
+          <div class="fact"><strong>04</strong><small>Core skill areas</small></div>
+          <div class="fact"><strong>01</strong><small>Featured project</small></div>
+          <div class="fact"><strong>AI&amp;DS</strong><small>Academic focus</small></div>
+          <div class="fact"><strong>Always</strong><small>Learning mindset</small></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">A little about me</div><h2>Curious by nature.<br />Builder by choice.</h2></div>
+        <div class="about-grid">
+          <div class="panel">
+            <h3>Who I am</h3>
+            <p>I'm <span class="highlight">Mohan Kumar</span>, an aspiring software engineer currently pursuing AI & Data Science in my 3rd semester. I'm developing my programming and problem-solving skills while learning how software systems are designed and built.</p>
+          </div>
+          <div class="panel">
+            <h3>What drives me</h3>
+            <p>I like learning by doing. From writing code to exploring Generative AI and DevOps, I aim to keep improving, collaborate with others, and create projects that solve real-world problems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">My toolkit</div><h2>Skills & technologies</h2><p>Technologies I'm learning and working with.</p></div>
+        <div class="skills-grid">
+          <div class="skill-card"><div class="skill-icon">🐍</div><h3>Python</h3><p>Programming & problem solving</p></div>
+          <div class="skill-card"><div class="skill-icon">☕</div><h3>Java</h3><p>Object-oriented programming</p></div>
+          <div class="skill-card"><div class="skill-icon">✦</div><h3>Generative AI</h3><p>AI tools & prompt exploration</p></div>
+          <div class="skill-card"><div class="skill-icon">⚙️</div><h3>DevOps</h3><p>Development workflows & tools</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">What I've built</div><h2>Featured project</h2><p>A project created as part of my software development learning journey.</p></div>
+        <article class="project">
+          <div>
+            <h3>Student Management System</h3>
+            <p>A student-focused application concept for organizing and managing student information in one place. It demonstrates my interest in building practical software solutions and applying programming fundamentals to a real-world use case.</p>
+          </div>
+          <span class="project-tag">Academic project</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">My learning journey</div><h2>Education</h2></div>
+        <div class="panel education">
+          <div class="education-mark">🎓</div>
+          <div><h3>Artificial Intelligence & Data Science</h3><p>3rd Semester · Undergraduate</p><p>Currently building a foundation in programming, AI concepts, and software development.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div><div class="eyebrow">Let's connect</div><h2 style="margin:8px 0 0; letter-spacing:-.04em">Have an idea or opportunity?</h2><p>I'm open to learning, collaboration, and connecting with fellow developers.</p></div>
+          <!-- Replace the email below with your real email address. -->
+          <a class="btn primary" href="mailto:your.email@example.com">Email me ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container"><span>© <span id="year"></span> Mohan Kumar. Built with curiosity.</span><a href="#home">Back to top ↑</a></div></footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
